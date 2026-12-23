@@ -18,3 +18,40 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Get a public link anyone can open (free, no sign-in for visitors)
+
+This app builds to a plain static website (the `out/` folder), so it can be
+hosted for free and shared with anyone — like the original GitHub Pages site.
+
+### Easiest: GitHub Pages
+
+1. Create a free account at [github.com](https://github.com) and create a new
+   repository, for example named `Bolt-Refund-Cost-Calculator`. The repo name
+   becomes part of your public link.
+2. Push this project's code to that repository's `main` branch (the included
+   workflow in `.github/workflows/pages.yml` does the rest automatically).
+3. In the new repository, go to **Settings → Pages** and set **Source** to
+   **GitHub Actions**.
+4. Wait about 2 minutes for the “Deploy to GitHub Pages” action to finish
+   (see the repository's **Actions** tab).
+5. Your public link looks like:
+
+   ```text
+   https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+   ```
+
+   Send that link to anyone — it opens in any browser with no sign-in.
+
+Every later push to `main` rebuilds and republishes the site automatically.
+
+### Alternative: drag-and-drop the built folder
+
+```bash
+npm install
+npm run build   # creates the static site in out/
+```
+
+Then drag the `out/` folder onto a free static host such as
+[Netlify Drop](https://app.netlify.com/drop) — it gives you a public link
+immediately. (You can also upload `out/` to any other static host.)
